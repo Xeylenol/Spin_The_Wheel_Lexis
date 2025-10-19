@@ -1,7 +1,9 @@
 'use client';
+/* eslint-disable react/no-unescaped-entities */
 
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEffect } from 'react';
+import Image from 'next/image';
 
 interface GameModalProps {
   isOpen: boolean;
@@ -11,7 +13,7 @@ interface GameModalProps {
   onNextRound: () => void;
 }
 
-export default function GameModal({ isOpen, isWon, word, onPlayAgain, onNextRound }: GameModalProps) {
+function GameModalContent({ isOpen, isWon, word, onPlayAgain, onNextRound }: GameModalProps) {
   // Prevent scrolling when modal is open
   useEffect(() => { 
     if (isOpen) {
@@ -64,23 +66,6 @@ export default function GameModal({ isOpen, isWon, word, onPlayAgain, onNextRoun
                 {word}
               </p>
             </motion.div>
-
-            {/* Payment QR Code */}
-            <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: 0.35, duration: 0.4 }}
-              className="flex justify-center mb-8"
-            >
-              <div className="bg-white p-3 rounded-xl shadow-xl">
-                <img
-                  src="/pay.jpg"
-                  alt="Payment QR Code"
-                  className="w-48 h-48 object-contain"
-                />
-                <p className="text-center text-black font-bold mt-1 text-sm">Scan to Pay</p>
-              </div>
-            </motion.div>
             
             <motion.div
               initial={{ y: 20, opacity: 0 }}
@@ -127,4 +112,8 @@ export default function GameModal({ isOpen, isWon, word, onPlayAgain, onNextRoun
       )}
     </AnimatePresence>
   );
+}
+
+export default function GameModal(props: GameModalProps) {
+  return <GameModalContent {...props} />;
 }

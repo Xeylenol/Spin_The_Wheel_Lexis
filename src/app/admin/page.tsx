@@ -96,7 +96,7 @@ export default function AdminPage() {
                 
                 <div className="bg-black bg-opacity-30 rounded-lg p-4 mb-4">
                   <p className="text-sm text-white text-center italic">
-                    "{mode.example}"
+                    &ldquo;{mode.example}&rdquo;
                   </p>
                 </div>
                 
